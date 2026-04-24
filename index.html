@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PagePilot | Browser AI Copilot</title>
+    <meta
+      name="description"
+      content="PagePilot is a Chrome extension that helps you understand pages, summarize content, translate selected text, and fill forms with AI."
+    />
+    <style>
+      :root {
+        --bg: #f5f7fb;
+        --card: #ffffff;
+        --text: #1f2937;
+        --muted: #6b7280;
+        --brand: #4f46e5;
+        --brand-2: #7c3aed;
+        --border: #e5e7eb;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: "Segoe UI", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+        background: linear-gradient(165deg, #f5f7fb 0%, #eef2ff 100%);
+        color: var(--text);
+      }
+      .wrap {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+      }
+      .logo {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, var(--brand), var(--brand-2));
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-size: 18px;
+      }
+      .lang {
+        display: inline-flex;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        overflow: hidden;
+        background: #fff;
+      }
+      .lang button {
+        border: 0;
+        background: transparent;
+        padding: 8px 12px;
+        cursor: pointer;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .lang button.active {
+        background: #eef2ff;
+        color: #3730a3;
+        font-weight: 600;
+      }
+      .hero {
+        margin-top: 34px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 28px;
+        box-shadow: 0 8px 24px rgba(79, 70, 229, 0.08);
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(28px, 4.2vw, 44px);
+        line-height: 1.08;
+      }
+      p.lead {
+        margin: 14px 0 0;
+        color: var(--muted);
+        font-size: 16px;
+        line-height: 1.65;
+      }
+      .cta {
+        margin-top: 18px;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        text-decoration: none;
+        border-radius: 12px;
+        padding: 11px 16px;
+        font-weight: 600;
+        font-size: 14px;
+      }
+      .btn.primary {
+        color: #fff;
+        background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      }
+      .btn.ghost {
+        color: #374151;
+        border: 1px solid var(--border);
+        background: #fff;
+      }
+      .grid {
+        margin-top: 20px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 12px;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 14px;
+      }
+      .card h3 {
+        margin: 0;
+        font-size: 15px;
+      }
+      .card p {
+        margin: 8px 0 0;
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+      footer {
+        margin: 28px 0 8px;
+        text-align: center;
+        color: #9ca3af;
+        font-size: 12px;
+      }
+      @media (max-width: 560px) {
+        .hero { padding: 20px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="nav">
+        <div class="brand">
+          <div class="logo">🧭</div>
+          <span>PagePilot</span>
+        </div>
+        <div class="lang" aria-label="Language switcher">
+          <button id="btn-en" class="active" type="button">EN</button>
+          <button id="btn-zh" type="button">中文</button>
+        </div>
+      </header>
+
+      <main class="hero">
+        <h1 id="title">Your Browser AI Copilot</h1>
+        <p id="lead" class="lead">
+          Understand pages, summarize key points, translate selected text, and fill forms faster with AI.
+        </p>
+
+        <div class="cta">
+          <a class="btn primary" href="https://chromewebstore.google.com/" target="_blank" rel="noreferrer" id="btn-install">Install from Chrome Web Store</a>
+          <a class="btn ghost" href="./privacy-policy.html" id="btn-privacy">Privacy Policy</a>
+        </div>
+
+        <section class="grid">
+          <article class="card">
+            <h3 id="f1-title">AI Chat with Page Context</h3>
+            <p id="f1-desc">Ask what the page is about and what to do next, based on the current website context.</p>
+          </article>
+          <article class="card">
+            <h3 id="f2-title">Selection Tools</h3>
+            <p id="f2-desc">Explain, translate, summarize, and follow up instantly on highlighted text.</p>
+          </article>
+          <article class="card">
+            <h3 id="f3-title">Smart Form Fill</h3>
+            <p id="f3-desc">Detect form fields and fill with your saved profile data using AI suggestions.</p>
+          </article>
+        </section>
+      </main>
+
+      <footer>
+        <span id="footer">PagePilot © 2026</span>
+      </footer>
+    </div>
+
+    <script>
+      const copy = {
+        en: {
+          title: 'Your Browser AI Copilot',
+          lead: 'Understand pages, summarize key points, translate selected text, and fill forms faster with AI.',
+          install: 'Install from Chrome Web Store',
+          privacy: 'Privacy Policy',
+          f1Title: 'AI Chat with Page Context',
+          f1Desc: 'Ask what the page is about and what to do next, based on the current website context.',
+          f2Title: 'Selection Tools',
+          f2Desc: 'Explain, translate, summarize, and follow up instantly on highlighted text.',
+          f3Title: 'Smart Form Fill',
+          f3Desc: 'Detect form fields and fill with your saved profile data using AI suggestions.',
+          footer: 'PagePilot © 2026',
+        },
+        zh: {
+          title: '你的浏览器 AI 副驾驶',
+          lead: '读懂网页、总结重点、划词翻译解释、智能填写表单，让你更高效地完成网页任务。',
+          install: '前往 Chrome 应用商店安装',
+          privacy: '隐私政策',
+          f1Title: '结合页面的 AI 对话',
+          f1Desc: '直接问当前网站在做什么、下一步该点哪里。',
+          f2Title: '划词快捷工具',
+          f2Desc: '选中文字后可快速解释、翻译、总结和追问。',
+          f3Title: '智能表单填写',
+          f3Desc: '识别字段并结合你的资料，生成更稳妥的填写建议。',
+          footer: 'PagePilot © 2026',
+        }
+      };
+
+      const nodes = {
+        title: document.getElementById('title'),
+        lead: document.getElementById('lead'),
+        install: document.getElementById('btn-install'),
+        privacy: document.getElementById('btn-privacy'),
+        f1Title: document.getElementById('f1-title'),
+        f1Desc: document.getElementById('f1-desc'),
+        f2Title: document.getElementById('f2-title'),
+        f2Desc: document.getElementById('f2-desc'),
+        f3Title: document.getElementById('f3-title'),
+        f3Desc: document.getElementById('f3-desc'),
+        footer: document.getElementById('footer'),
+      };
+
+      const btnEn = document.getElementById('btn-en');
+      const btnZh = document.getElementById('btn-zh');
+
+      function setLang(lang) {
+        const c = copy[lang] || copy.en;
+        nodes.title.textContent = c.title;
+        nodes.lead.textContent = c.lead;
+        nodes.install.textContent = c.install;
+        nodes.privacy.textContent = c.privacy;
+        nodes.f1Title.textContent = c.f1Title;
+        nodes.f1Desc.textContent = c.f1Desc;
+        nodes.f2Title.textContent = c.f2Title;
+        nodes.f2Desc.textContent = c.f2Desc;
+        nodes.f3Title.textContent = c.f3Title;
+        nodes.f3Desc.textContent = c.f3Desc;
+        nodes.footer.textContent = c.footer;
+        btnEn.classList.toggle('active', lang === 'en');
+        btnZh.classList.toggle('active', lang === 'zh');
+        localStorage.setItem('pp_lang', lang);
+        document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      }
+
+      btnEn.addEventListener('click', () => setLang('en'));
+      btnZh.addEventListener('click', () => setLang('zh'));
+
+      const saved = localStorage.getItem('pp_lang');
+      const browserZh = navigator.language && navigator.language.toLowerCase().startsWith('zh');
+      setLang(saved || (browserZh ? 'zh' : 'en'));
+    </script>
+  </body>
+</html>

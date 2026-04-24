@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PagePilot | Privacy Policy</title>
+    <meta name="description" content="PagePilot Privacy Policy" />
+    <style>
+      :root {
+        --bg: #f6f7fb;
+        --card: #ffffff;
+        --text: #1f2937;
+        --muted: #6b7280;
+        --brand: #4f46e5;
+        --border: #e5e7eb;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: "Segoe UI", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+      }
+      .wrap {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      a.home {
+        text-decoration: none;
+        color: #374151;
+        font-weight: 600;
+      }
+      .lang {
+        display: inline-flex;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        overflow: hidden;
+        background: #fff;
+      }
+      .lang button {
+        border: 0;
+        background: transparent;
+        padding: 8px 12px;
+        cursor: pointer;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .lang button.active {
+        background: #eef2ff;
+        color: #3730a3;
+        font-weight: 600;
+      }
+      .panel {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 22px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 30px;
+      }
+      .meta {
+        margin-top: 8px;
+        color: #9ca3af;
+        font-size: 13px;
+      }
+      section {
+        margin-top: 16px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 14px;
+      }
+      section h2 {
+        margin: 0;
+        font-size: 17px;
+      }
+      section p {
+        margin: 8px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.8;
+        white-space: pre-line;
+      }
+      footer {
+        text-align: center;
+        margin-top: 16px;
+        color: #9ca3af;
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="top">
+        <a class="home" href="./index.html" id="back-home">← Back to Home</a>
+        <div class="lang">
+          <button id="btn-en" class="active" type="button">EN</button>
+          <button id="btn-zh" type="button">中文</button>
+        </div>
+      </div>
+
+      <main class="panel">
+        <h1 id="title">Privacy Policy</h1>
+        <div id="updated" class="meta">Last Updated: 2026-04-24</div>
+
+        <section>
+          <h2 id="s1-title">1. Information We Collect</h2>
+          <p id="s1-body"></p>
+        </section>
+        <section>
+          <h2 id="s2-title">2. How We Use Information</h2>
+          <p id="s2-body"></p>
+        </section>
+        <section>
+          <h2 id="s3-title">3. Data Storage & Security</h2>
+          <p id="s3-body"></p>
+        </section>
+        <section>
+          <h2 id="s4-title">4. Third-Party Services</h2>
+          <p id="s4-body"></p>
+        </section>
+        <section>
+          <h2 id="s5-title">5. Your Rights</h2>
+          <p id="s5-body"></p>
+        </section>
+        <section>
+          <h2 id="s6-title">6. Contact</h2>
+          <p id="s6-body"></p>
+        </section>
+      </main>
+
+      <footer id="footer">PagePilot © 2026</footer>
+    </div>
+
+    <script>
+      const copy = {
+        en: {
+          backHome: '← Back to Home',
+          title: 'Privacy Policy',
+          updated: 'Last Updated: 2026-04-24',
+          s1Title: '1. Information We Collect',
+          s1Body:
+            'Account information: email, display name, and avatar (if you provide them).\nUsage information: feature usage counts and subscription status.\nPage content: only when you actively trigger AI features (chat/summary/translation/form fill), we process necessary current-page content for immediate response.',
+          s2Title: '2. How We Use Information',
+          s2Body:
+            'We use data to provide extension features, authentication, usage metering, billing support, system reliability, and abuse prevention.',
+          s3Title: '3. Data Storage & Security',
+          s3Body:
+            'Data transmission uses HTTPS. Access is controlled by authentication and authorization. We apply reasonable technical and organizational safeguards to protect user data.',
+          s4Title: '4. Third-Party Services',
+          s4Body:
+            'PagePilot may rely on third-party services such as payment processors and AI model providers. These services process necessary data under their own privacy policies.',
+          s5Title: '5. Your Rights',
+          s5Body:
+            'You may request access, correction, or deletion of your account-related data according to applicable laws and our service capabilities.',
+          s6Title: '6. Contact',
+          s6Body:
+            'If you have privacy questions, please contact us through our official support channels shown on the website.',
+          footer: 'PagePilot © 2026',
+        },
+        zh: {
+          backHome: '← 返回首页',
+          title: '隐私政策',
+          updated: '最后更新：2026-04-24',
+          s1Title: '1. 我们收集的信息',
+          s1Body:
+            '账户信息：邮箱、显示名称、头像（如你主动提供）。\n使用信息：功能调用次数、订阅状态。\n页面内容：仅在你主动触发 AI 功能（对话/总结/翻译/表单填写）时，处理当前页面必要内容用于即时响应。',
+          s2Title: '2. 信息用途',
+          s2Body:
+            '用于提供扩展功能、账号登录、用量统计、计费支持、系统稳定性与安全风控。',
+          s3Title: '3. 数据存储与安全',
+          s3Body:
+            '数据传输使用 HTTPS。通过鉴权控制访问。我们采取合理的技术与管理措施保护用户数据安全。',
+          s4Title: '4. 第三方服务',
+          s4Body:
+            'PagePilot 可能依赖第三方服务（如支付服务、AI 模型服务）。这些服务会按其隐私政策处理必要数据。',
+          s5Title: '5. 你的权利',
+          s5Body:
+            '在适用法律和服务能力范围内，你可以请求访问、更正或删除与你账户相关的数据。',
+          s6Title: '6. 联系我们',
+          s6Body:
+            '如对隐私政策有疑问，请通过官网展示的支持渠道联系我们。',
+          footer: 'PagePilot © 2026',
+        },
+      };
+
+      const ids = ['backHome','title','updated','s1Title','s1Body','s2Title','s2Body','s3Title','s3Body','s4Title','s4Body','s5Title','s5Body','s6Title','s6Body','footer'];
+      const nodes = {
+        backHome: document.getElementById('back-home'),
+        title: document.getElementById('title'),
+        updated: document.getElementById('updated'),
+        s1Title: document.getElementById('s1-title'),
+        s1Body: document.getElementById('s1-body'),
+        s2Title: document.getElementById('s2-title'),
+        s2Body: document.getElementById('s2-body'),
+        s3Title: document.getElementById('s3-title'),
+        s3Body: document.getElementById('s3-body'),
+        s4Title: document.getElementById('s4-title'),
+        s4Body: document.getElementById('s4-body'),
+        s5Title: document.getElementById('s5-title'),
+        s5Body: document.getElementById('s5-body'),
+        s6Title: document.getElementById('s6-title'),
+        s6Body: document.getElementById('s6-body'),
+        footer: document.getElementById('footer')
+      };
+
+      const btnEn = document.getElementById('btn-en');
+      const btnZh = document.getElementById('btn-zh');
+
+      function setLang(lang) {
+        const c = copy[lang] || copy.en;
+        for (const key of ids) {
+          const node = nodes[key];
+          if (!node) continue;
+          if (key === 'backHome') node.textContent = c[key];
+          else node.textContent = c[key];
+        }
+        btnEn.classList.toggle('active', lang === 'en');
+        btnZh.classList.toggle('active', lang === 'zh');
+        localStorage.setItem('pp_lang', lang);
+        document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      }
+
+      btnEn.addEventListener('click', () => setLang('en'));
+      btnZh.addEventListener('click', () => setLang('zh'));
+
+      const saved = localStorage.getItem('pp_lang');
+      const browserZh = navigator.language && navigator.language.toLowerCase().startsWith('zh');
+      setLang(saved || (browserZh ? 'zh' : 'en'));
+    </script>
+  </body>
+</html>
